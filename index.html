@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>NaniCommunity | Oficial</title>
+    <style>
+        body { 
+            background-image: url('logo.png'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-color: #0f0f0f;
+            color: #e0e0e0; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+            margin: 0; 
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6); 
+            z-index: -1;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 1;
+        }
+
+        h1 { 
+            font-size: 3.5rem;
+            color: #00d4ff; 
+            text-shadow: 0px 0px 20px rgba(0, 212, 255, 0.8);
+            margin-bottom: 10px;
+        }
+
+        p { font-size: 1.2rem; margin-bottom: 30px; }
+
+        .btn { 
+            border: none; 
+            color: black; 
+            padding: 15px 40px; 
+            font-size: 18px; 
+            font-weight: bold; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            transition: 0.3s;
+            margin: 10px; 
+            display: inline-block;
+            text-decoration: none; /* Para que no parezca link azul */
+        }
+
+        .btn-discord {
+            background-color: #00d4ff; 
+            box-shadow: 0px 0px 15px #00d4ff;
+        }
+
+        .btn-roblox {
+            background-color: #fca311; 
+            box-shadow: 0px 0px 15px #fca311;
+        }
+
+        .btn:hover { 
+            transform: scale(1.1); 
+            background-color: #ffffff;
+            box-shadow: 0px 0px 25px #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>NaniCommunity</h1>
+        <p>¡Bienvenida a la comunidad, Gamer!</p>
+        
+        <button class="btn btn-discord" onclick="irA('https://discord.gg/Pvc6A8KSGG')">ÚNETE AL SERVIDOR</button>
+        
+        <button class="btn btn-roblox" onclick="irA('https://www.roblox.com/es/users/2517981167/profile#!#creations')">PERFIL DE ROBLOX</button>
+    </div>
+
+    <script>
+        // Esta función es más segura y funciona en todos los navegadores
+        function irA(url) {
+            // Si el navegador bloquea la pestaña nueva, esto lo forzará
+            const win = window.open(url, '_blank');
+            if (win) {
+                win.focus();
+            } else {
+                // Si el pop-up fue bloqueado, abre en la misma pestaña
+                window.location.href = url;
+            }
+        }
+    </script>
+</body>
+</html>
